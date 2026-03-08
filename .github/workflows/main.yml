@@ -1,0 +1,23 @@
+name: Hello  Workflow
+
+on:
+  push:
+    branches: 
+      - main
+
+jobs:
+  hello-world:
+    name: Hello World
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Print Hello World
+        run: echo "Hello world!"
+  
+  hello-world-again:
+    name: Hello World Again
+    runs-on: ubuntu-latest
+    needs: hello-world    
+    steps:
+      - name: Print Hello World Again
+        run: echo "Hello world, again" 
